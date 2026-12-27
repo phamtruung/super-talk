@@ -101,6 +101,50 @@ button:active {
   opacity: 1;
 }
 
+.nav-icon-img.nav-icon-logo,
+.nav-btn.active .nav-icon-img.nav-icon-logo {
+  filter: none !important;
+  opacity: 1;
+  border-radius: 50%;
+}
+
+.info-card.app-about-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+  background: #18181b;
+  border-color: #18181b;
+  color: #ffffff;
+}
+
+.app-about-logo {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: block;
+}
+
+.app-about-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.info-card.app-about-card .app-about-name {
+  margin: 0 0 4px;
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.info-card.app-about-card .app-about-desc {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.88);
+}
+
 @media (min-width: 720px) {
   .nav-btn {
     flex-direction: row;
@@ -1474,6 +1518,28 @@ button:active {
   font-weight: 600;
   color: var(--text-muted);
   min-height: 1.1em;
+}
+
+.danger-zone-card {
+  margin-top: 12px;
+  border-color: #fecaca;
+}
+
+.danger-warning-text {
+  color: #b91c1c;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  margin-bottom: 12px;
+}
+
+.danger-full-btn {
+  width: 100%;
+  margin-top: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
 }
 
 .filter-group-single {

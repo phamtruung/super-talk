@@ -1200,6 +1200,39 @@ function initApp() {
     });
   }
 
+  const btnDataClearAll = document.getElementById("btnDataClearAll");
+  if (btnDataClearAll) {
+    btnDataClearAll.addEventListener("click", async () => {
+      if (!confirm("Cảnh báo: Bạn nên xuất file ZIP sao lưu trước khi xóa.\n\nBạn có chắc chắn muốn XÓA TẤT CẢ từ vựng, mẫu câu, hình ảnh và âm thanh để tự tạo mới từ đầu không?")) return;
+      btnDataClearAll.disabled = true;
+      const clearStatus = document.getElementById("clearAllStatusText");
+      if (clearStatus) clearStatus.textContent = "Đang xóa tất cả dữ liệu...";
+      try {
+        await window.customWordsStore.clearAll();
+        state.mastered.clear();
+        state.masteredLessons.clear();
+        state.quizDone.clear();
+        state.quizTarget = null;
+        state.stripWords = [];
+        state.vocabTopic = "all";
+        state.vocabType = "all";
+        state.vocabStarOnly = false;
+        state.lessonStarOnly = false;
+        state.quizStarOnly = false;
+        saveProgress();
+        renderVocabView();
+        renderLessonsView();
+        renderGuideStats();
+        if (state.view === "quiz") renderQuizView();
+        if (clearStatus) clearStatus.textContent = "Đã xóa tất cả. Bạn có thể tự thêm từ vựng và mẫu câu riêng.";
+      } catch (err) {
+        if (clearStatus) clearStatus.textContent = `Lỗi: ${err.message || "Không xóa được dữ liệu."}`;
+      } finally {
+        btnDataClearAll.disabled = false;
+      }
+    });
+  }
+
   const btnDataExport = document.getElementById("btnDataExport");
   if (btnDataExport) {
     btnDataExport.addEventListener("click", async () => {

@@ -675,6 +675,25 @@
     await loadAllLessons();
   }
 
+  async function clearAll() {
+    localStorage.removeItem(LEGACY_META_KEY);
+    localStorage.removeItem(LEGACY_LESSONS_KEY);
+    try { await idbClearAll(); } catch (_) {}
+
+    const nextState = defaultState();
+    nextState.replaced = true;
+    nextState.importedWords = [];
+    saveState(nextState);
+
+    const nextLessonsState = defaultLessonsState();
+    nextLessonsState.replaced = true;
+    nextLessonsState.importedLessons = [];
+    saveLessonsState(nextLessonsState);
+
+    await loadAll();
+    await loadAllLessons();
+  }
+
   async function fetchBinaryOrNull(url) {
     if (!url) return null;
     try {
@@ -955,6 +974,7 @@
     updateLesson,
     deleteLesson,
     resetAll,
+    clearAll,
     exportZip,
     importZip,
     compressImage

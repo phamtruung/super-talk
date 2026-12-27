@@ -10,7 +10,7 @@
   <title>Siêu Nói</title>
 
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/svg+xml" href="src/icon/nav-vocab.svg" />
+  <link rel="icon" type="image/svg+xml" href="src/icon/app-icon.svg" />
   <link rel="apple-touch-icon" href="src/icon/app-icon.svg" />
 
   <link rel="stylesheet" href="css/themes.css" />
@@ -34,7 +34,7 @@
         <span>Trò chơi</span>
       </button>
       <button class="nav-btn" data-view="guide" type="button">
-        <img src="src/icon/nav-guide.svg" alt="" class="nav-icon-img" />
+        <img src="src/icon/app-icon.svg" alt="" class="nav-icon-img nav-icon-logo" />
         <span>Thông tin</span>
       </button>
     </nav>
@@ -154,6 +154,14 @@
 
     <!-- 5. THÔNG TIN & THỐNG KÊ -->
     <section id="view-guide" class="view">
+      <div class="info-card app-about-card">
+        <img src="src/icon/app-icon.svg" alt="Siêu Nói" class="app-about-logo" />
+        <div class="app-about-body">
+          <h3 class="app-about-name">Siêu Nói</h3>
+          <p class="app-about-desc">Ứng dụng học nói và luyện mẫu câu tiếng Việt theo chủ đề dành cho trẻ đặc biệt. Hỗ trợ tự tạo từ vựng, mẫu câu, thêm hình ảnh, ghi âm giọng nói và sao lưu dữ liệu.</p>
+        </div>
+      </div>
+
       <div class="stat-summary-list">
         <div class="stat-summary-card">
           <span class="stat-summary-title">Từ vựng:</span>
@@ -183,6 +191,7 @@
       <div class="info-card">
         <h3>Quản lý dữ liệu</h3>
         <p>Xuất toàn bộ hình ảnh, âm thanh, từ vựng và mẫu câu thành 1 file ZIP để sao lưu, hoặc nhập lại file ZIP để thay thế toàn bộ dữ liệu.</p>
+        <p class="danger-warning-text"><strong>Lưu ý:</strong> Nên nhấn <strong>Xuất</strong> để lưu file sao lưu (ZIP) trước khi xóa. Nút <strong>Xóa tất cả</strong> sẽ xóa toàn bộ từ vựng, mẫu câu, hình ảnh và âm thanh để bạn tự tạo mới từ đầu.</p>
         <div class="data-actions">
           <button id="btnDataExport" class="btn-pill btn-primary" type="button">
             <img src="src/icon/icon-export.svg" alt="" class="ui-icon ui-icon-white" />
@@ -198,7 +207,12 @@
           </button>
           <input id="inputDataImportZip" type="file" accept=".zip,application/zip" hidden />
         </div>
+        <button id="btnDataClearAll" class="btn-pill btn-danger-soft danger-full-btn" type="button">
+          <img src="src/icon/icon-trash.svg" alt="" class="ui-icon ui-icon-danger" />
+          <span>Xóa tất cả</span>
+        </button>
         <div id="dataStatusText" class="data-status-text"></div>
+        <div id="clearAllStatusText" class="data-status-text"></div>
       </div>
     </section>
   </main>
