@@ -1,46 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Bé Tập Nói">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#FFD6E7"/>
-      <stop offset="55%" stop-color="#FFEAF3"/>
-      <stop offset="100%" stop-color="#E6DAFF"/>
-    </linearGradient>
-    <linearGradient id="bubble" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#FF7BAC"/>
-      <stop offset="100%" stop-color="#F05692"/>
-    </linearGradient>
-  </defs>
-  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
-  <!-- Sparkles -->
-  <circle cx="96" cy="112" r="14" fill="#FFD166"/>
-  <circle cx="424" cy="126" r="12" fill="#9B7BFF"/>
-  <circle cx="404" cy="404" r="16" fill="#72D69A"/>
-  <circle cx="112" cy="396" r="11" fill="#FF9FC2"/>
-  <!-- Cute Bunny Ears -->
-  <ellipse cx="188" cy="138" rx="34" ry="74" transform="rotate(-10 188 138)" fill="#FFFFFF" stroke="#F05692" stroke-width="10"/>
-  <ellipse cx="188" cy="144" rx="17" ry="46" transform="rotate(-10 188 144)" fill="#FFB3D1"/>
-  <ellipse cx="324" cy="138" rx="34" ry="74" transform="rotate(10 324 138)" fill="#FFFFFF" stroke="#F05692" stroke-width="10"/>
-  <ellipse cx="324" cy="144" rx="17" ry="46" transform="rotate(10 324 144)" fill="#FFB3D1"/>
-  <!-- Cute Head -->
-  <ellipse cx="256" cy="276" rx="134" ry="118" fill="#FFFFFF" stroke="#F05692" stroke-width="10"/>
-  <!-- Cheeks -->
-  <ellipse cx="176" cy="296" rx="24" ry="15" fill="#FFB8D4" opacity="0.8"/>
-  <ellipse cx="336" cy="296" rx="24" ry="15" fill="#FFB8D4" opacity="0.8"/>
-  <!-- Eyes -->
-  <circle cx="206" cy="264" r="16" fill="#4A2B45"/>
-  <circle cx="211" cy="259" r="5" fill="#FFFFFF"/>
-  <circle cx="306" cy="264" r="16" fill="#4A2B45"/>
-  <circle cx="311" cy="259" r="5" fill="#FFFFFF"/>
-  <!-- Smile -->
-  <path d="M234 294 Q256 320 278 294" fill="none" stroke="#F05692" stroke-width="9" stroke-linecap="round"/>
-  <!-- Nose -->
-  <ellipse cx="256" cy="282" rx="10" ry="7" fill="#FF7BAC"/>
-  <!-- Speech Bubble -->
-  <g transform="translate(306, 304)">
-    <rect x="0" y="0" width="136" height="86" rx="32" fill="url(#bubble)" stroke="#FFFFFF" stroke-width="7"/>
-    <path d="M26 80 L10 106 L50 82 Z" fill="#F05692"/>
-    <circle cx="44" cy="43" r="8" fill="#FFFFFF"/>
-    <circle cx="68" cy="43" r="8" fill="#FFFFFF"/>
-    <circle cx="92" cy="43" r="8" fill="#FFFFFF"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Siêu Nói">
+  <circle cx="256" cy="256" r="232" fill="#FFFFFF" stroke="#18181B" stroke-width="26"/>
+  <!-- Miệng màu đen tối giản -->
+  <path d="M128 228 C168 258, 344 258, 384 228 C374 332, 326 376, 256 376 C186 376, 138 332, 128 228 Z" fill="#18181B"/>
+  <!-- Đường môi trên / răng trên trắng tối giản tạo điểm nhấn rõ dáng miệng -->
+  <path d="M164 254 C198 272, 314 272, 348 254 C342 276, 320 286, 256 286 C192 286, 170 276, 164 254 Z" fill="#FFFFFF"/>
 </svg>
