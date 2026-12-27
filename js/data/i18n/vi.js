@@ -85,7 +85,7 @@ const I18N_VI = {
   "color_yellow": { text: "vàng", hint: "Màu vàng" },
   "color_blue": { text: "xanh", hint: "Màu xanh" },
   "color_purple": { text: "tím", hint: "Màu tím" },
-  "big": { text: "to", hint: "Kích thước to" },
+  "big": { text: "to lớn", hint: "Kích thước to lớn" },
   "small": { text: "nhỏ", hint: "Kích thước nhỏ" },
   "delicious": { text: "ngon", hint: "Rất ngon" },
   "pretty": { text: "đẹp", hint: "Rất đẹp" },
