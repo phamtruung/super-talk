@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Siêu Nói" />
+  <meta name="theme-color" content="#18181b" />
+  <title>Siêu Nói</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="src/icon/nav-vocab.svg" />
+  <link rel="apple-touch-icon" href="src/icon/app-icon.svg" />
+
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Khung thanh tab bar gradient nổi ở đầu trang (không tiêu đề, vào thẳng app) -->
+  <div class="top-nav-shell">
+    <nav class="top-nav" aria-label="Điều hướng chính">
+      <button class="nav-btn active" data-view="vocab" type="button">
+        <img src="src/icon/nav-vocab.svg" alt="" class="nav-icon-img" />
+        <span>Từ vựng</span>
+      </button>
+      <button class="nav-btn" data-view="lessons" type="button">
+        <img src="src/icon/nav-lessons.svg" alt="" class="nav-icon-img" />
+        <span>Mẫu câu</span>
+      </button>
+      <button class="nav-btn" data-view="quiz" type="button">
+        <img src="src/icon/nav-quiz.svg" alt="" class="nav-icon-img" />
+        <span>Trò chơi</span>
+      </button>
+      <button class="nav-btn" data-view="guide" type="button">
+        <img src="src/icon/nav-guide.svg" alt="" class="nav-icon-img" />
+        <span>Thông tin</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Nội dung chính -->
+  <main class="app-main">
+
+    <!-- 1. CHẾ ĐỘ HỌC TỪ VỰNG -->
+    <section id="view-vocab" class="view active">
+      <div class="filter-card">
+        <div class="filter-group">
+          <div class="filter-row">
+            <label class="filter-label" for="vocabTopicSelect">Chủ đề</label>
+            <div id="vocabTopicBar" class="topic-select-wrap"></div>
+          </div>
+          <div class="filter-row">
+            <label class="filter-label" for="vocabTypeSelect">Loại từ</label>
+            <div id="vocabTypeBar" class="topic-select-wrap"></div>
+          </div>
+        </div>
+        <div class="filter-actions">
+          <button id="btnVocabStarFilter" class="star-filter-btn" type="button" title="Lọc từ có sao" aria-label="Lọc từ có sao" aria-pressed="false">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2.8 L14.9 8.7 L21.4 9.6 L16.7 14.2 L17.8 20.7 L12 17.6 L6.2 20.7 L7.3 14.2 L2.6 9.6 L9.1 8.7 Z"></path>
+            </svg>
+          </button>
+          <span id="vocabCountBadge" class="count-badge">0</span>
+          <button id="btnOpenAddWord" class="add-word-btn" type="button" title="Thêm từ mới" aria-label="Thêm từ mới">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="vocabGrid" class="word-grid"></div>
+    </section>
+
+    <!-- 2. CHẾ ĐỘ GIÁO TRÌNH MẪU CÂU THEO NGỮ PHÁP -->
+    <section id="view-lessons" class="view">
+      <div class="filter-card">
+        <div class="filter-group filter-group-single">
+          <div class="filter-row">
+            <label class="filter-label" for="lessonLevelSelect">Ngữ pháp</label>
+            <div id="lessonLevelBar" class="topic-select-wrap"></div>
+          </div>
+        </div>
+        <div class="filter-actions">
+          <button id="btnLessonStarFilter" class="star-filter-btn" type="button" title="Lọc mẫu câu có sao" aria-label="Lọc mẫu câu có sao" aria-pressed="false">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2.8 L14.9 8.7 L21.4 9.6 L16.7 14.2 L17.8 20.7 L12 17.6 L6.2 20.7 L7.3 14.2 L2.6 9.6 L9.1 8.7 Z"></path>
+            </svg>
+          </button>
+          <span id="lessonCountBadge" class="count-badge">0</span>
+          <button id="btnOpenAddLesson" class="add-word-btn" type="button" title="Tạo mẫu câu mới" aria-label="Tạo mẫu câu mới">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div id="lessonList" class="lesson-list"></div>
+    </section>
+
+    <!-- 4. TRÒ CHƠI NGHE & CHỌN -->
+    <section id="view-quiz" class="view">
+      <div class="filter-card">
+        <div class="filter-group">
+          <div class="filter-row">
+            <label class="filter-label" for="quizModeSelect">Chế độ</label>
+            <div id="quizModeBar" class="topic-select-wrap"></div>
+          </div>
+          <div class="filter-row" id="quizTopicRow">
+            <label class="filter-label" for="quizTopicSelect">Chủ đề</label>
+            <div id="quizTopicBar" class="topic-select-wrap"></div>
+          </div>
+          <div class="filter-row" id="quizLessonLevelRow" style="display:none;">
+            <label class="filter-label" for="quizLessonLevelSelect">Ngữ pháp</label>
+            <div id="quizLessonLevelBar" class="topic-select-wrap"></div>
+          </div>
+        </div>
+        <div class="filter-actions">
+          <button id="btnQuizStarFilter" class="star-filter-btn" type="button" title="Lọc mục có sao" aria-label="Lọc mục có sao" aria-pressed="false">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2.8 L14.9 8.7 L21.4 9.6 L16.7 14.2 L17.8 20.7 L12 17.6 L6.2 20.7 L7.3 14.2 L2.6 9.6 L9.1 8.7 Z"></path>
+            </svg>
+          </button>
+          <span id="quizCountBadge" class="count-badge">0</span>
+        </div>
+      </div>
+      <div class="quiz-box">
+        <div id="quizStartPanel">
+          <p class="quiz-prompt">Bé nghe xem là hình nào nhé?</p>
+          <button id="btnQuizStart" class="btn-pill btn-primary btn-icon-only btn-icon-lg" type="button" title="Bắt đầu chơi" aria-label="Bắt đầu chơi">
+            <img src="src/icon/icon-sound.svg" alt="" class="ui-icon ui-icon-white" />
+          </button>
+        </div>
+        <div id="quizPlayPanel" style="display:none;">
+          <div id="quizProgress" class="quiz-progress">Đã làm: 0 / 0</div>
+          <p class="quiz-prompt" id="quizPromptText">Bé nghe xem là hình nào nhé?</p>
+          <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+            <button id="btnQuizRepeat" class="btn-pill btn-primary btn-icon-only" type="button" title="Nghe lại" aria-label="Nghe lại">
+              <img src="src/icon/icon-sound.svg" alt="" class="ui-icon ui-icon-white" />
+            </button>
+            <button id="btnQuizNext" class="btn-pill btn-soft btn-icon-only" type="button" title="Câu tiếp" aria-label="Câu tiếp">
+              <img src="src/icon/icon-next.svg" alt="" class="ui-icon" />
+            </button>
+          </div>
+          <div id="quizGrid" class="quiz-grid"></div>
+          <div id="quizFeedback" class="quiz-feedback"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. THÔNG TIN & THỐNG KÊ -->
+    <section id="view-guide" class="view">
+      <div class="stat-summary-list">
+        <div class="stat-summary-card">
+          <span class="stat-summary-title">Từ vựng:</span>
+          <div class="stat-summary-badges">
+            <span class="stat-circle-badge" id="statWordCount" title="Tổng số từ">0</span>
+            <span class="stat-badge-divider" aria-hidden="true"></span>
+            <span class="stat-star-badge" title="Từ đã thuộc">
+              <span class="stat-star-num" id="statMasteredCount">0</span>
+              <span class="stat-star-icon" aria-hidden="true">★</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="stat-summary-card">
+          <span class="stat-summary-title">Mẫu câu:</span>
+          <div class="stat-summary-badges">
+            <span class="stat-circle-badge" id="statLessonCount" title="Tổng mẫu câu">0</span>
+            <span class="stat-badge-divider" aria-hidden="true"></span>
+            <span class="stat-star-badge" title="Mẫu câu đã thuộc">
+              <span class="stat-star-num" id="statLessonMasteredCount">0</span>
+              <span class="stat-star-icon" aria-hidden="true">★</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h3>Quản lý dữ liệu</h3>
+        <p>Xuất toàn bộ hình ảnh, âm thanh, từ vựng và mẫu câu thành 1 file ZIP để sao lưu, hoặc nhập lại file ZIP để thay thế toàn bộ dữ liệu.</p>
+        <div class="data-actions">
+          <button id="btnDataExport" class="btn-pill btn-primary" type="button">
+            <img src="src/icon/icon-export.svg" alt="" class="ui-icon ui-icon-white" />
+            <span>Xuất</span>
+          </button>
+          <button id="btnDataImport" class="btn-pill btn-mint" type="button">
+            <img src="src/icon/icon-import.svg" alt="" class="ui-icon ui-icon-white" />
+            <span>Nhập</span>
+          </button>
+          <button id="btnDataReset" class="btn-pill btn-danger-soft" type="button">
+            <img src="src/icon/icon-reset.svg" alt="" class="ui-icon ui-icon-danger" />
+            <span>Khôi phục</span>
+          </button>
+          <input id="inputDataImportZip" type="file" accept=".zip,application/zip" hidden />
+        </div>
+        <div id="dataStatusText" class="data-status-text"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal phóng to thẻ từ vựng -->
+  <div id="flashModal" class="flash-modal hidden" role="dialog" aria-modal="true">
+    <div id="flashCardBox" class="flash-card">
+      <div class="flash-media" id="flashMedia"></div>
+      <div id="flashWordText" class="flash-word">táo</div>
+      <p id="flashHintText" class="flash-hint">Quả táo</p>
+      <div class="flash-btns flash-btns-icons">
+        <button id="btnFlashSpeak" class="btn-pill btn-primary btn-icon-only" type="button" title="Đọc" aria-label="Đọc">
+          <img src="src/icon/icon-sound.svg" alt="" class="ui-icon ui-icon-white" />
+        </button>
+        <button id="btnFlashMaster" class="btn-pill btn-mint btn-icon-only" type="button" title="Bé đọc được" aria-label="Bé đọc được">
+          <img src="src/icon/nav-quiz.svg" alt="" class="ui-icon ui-icon-white" />
+        </button>
+        <button id="btnFlashEdit" class="btn-pill btn-soft btn-icon-only" type="button" title="Sửa từ" aria-label="Sửa từ">
+          <img src="src/icon/icon-edit.svg" alt="" class="ui-icon" />
+        </button>
+        <button id="btnFlashDelete" class="btn-pill btn-danger-soft btn-icon-only" type="button" title="Xóa từ" aria-label="Xóa từ">
+          <img src="src/icon/icon-trash.svg" alt="" class="ui-icon ui-icon-danger" />
+        </button>
+        <button id="btnFlashClose" class="btn-pill btn-soft btn-icon-only" type="button" title="Đóng" aria-label="Đóng">
+          <img src="src/icon/icon-close.svg" alt="" class="ui-icon" />
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal thêm từ vựng mới -->
+  <div id="addWordModal" class="flash-modal hidden" role="dialog" aria-modal="true" aria-labelledby="addWordTitle">
+    <div class="flash-card add-word-card">
+      <div class="add-word-header">
+        <h3 id="addWordTitle">Thêm từ mới</h3>
+        <button id="btnAddWordCloseTop" class="modal-icon-close" type="button" aria-label="Đóng">
+          <img src="src/icon/icon-close.svg" alt="" class="ui-icon" />
+        </button>
+      </div>
+
+      <form id="addWordForm" class="add-word-form">
+        <div class="form-field">
+          <label for="newWordText">Tên từ <span class="req">*</span></label>
+          <input id="newWordText" type="text" placeholder="Ví dụ: bánh tráng, ông ngoại..." required maxlength="40" />
+        </div>
+
+        <div class="form-field">
+          <label for="newWordHint">Gợi ý ngắn</label>
+          <input id="newWordHint" type="text" placeholder="Ví dụ: Món bé thích ăn" maxlength="80" />
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="newWordTopic">Chủ đề</label>
+            <select id="newWordTopic"></select>
+          </div>
+          <div class="form-field">
+            <label for="newWordType">Loại từ</label>
+            <select id="newWordType"></select>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label>Hình ảnh</label>
+          <div class="media-picker">
+            <div id="newWordImgPreview" class="media-preview-box">
+              <span>Chưa có ảnh</span>
+            </div>
+            <label class="btn-pill btn-soft media-btn">
+              <span>Chọn / Chụp ảnh</span>
+              <input id="newWordImgInput" type="file" accept="image/*" hidden />
+            </label>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label>Giọng nói</label>
+          <div class="audio-picker-row">
+            <label class="btn-pill btn-soft media-btn">
+              <span>Chọn file âm thanh</span>
+              <input id="newWordAudioInput" type="file" accept="audio/*" hidden />
+            </label>
+            <button id="btnRecordAudio" class="btn-pill btn-mint media-btn" type="button">
+              <span>Ghi âm trực tiếp</span>
+            </button>
+          </div>
+          <div id="recordStatus" class="record-status"></div>
+          <audio id="newWordAudioPreview" controls class="audio-preview hidden"></audio>
+        </div>
+
+        <div id="addWordError" class="form-error hidden"></div>
+
+        <div class="add-word-actions">
+          <button id="btnPreviewWordAudio" class="btn-pill btn-soft btn-icon-only" type="button" title="Nghe thử" aria-label="Nghe thử">
+            <img src="src/icon/icon-sound.svg" alt="" class="ui-icon" />
+          </button>
+          <button id="btnSaveNewWord" class="btn-pill btn-primary btn-icon-only" type="submit" title="Lưu từ" aria-label="Lưu từ">
+            <img src="src/icon/icon-save.svg" alt="" class="ui-icon ui-icon-white" />
+          </button>
+          <button id="btnCancelAddWord" class="btn-pill btn-soft btn-icon-only" type="button" title="Hủy" aria-label="Hủy">
+            <img src="src/icon/icon-close.svg" alt="" class="ui-icon" />
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal xem chi tiết mẫu câu (giống thẻ phóng to từ vựng) -->
+  <div id="lessonModal" class="flash-modal hidden" role="dialog" aria-modal="true">
+    <div class="flash-card">
+      <div class="lesson-modal-media" id="lessonModalMedia"></div>
+      <div id="lessonModalText" class="flash-word lesson-modal-sentence"></div>
+      <p id="lessonModalHint" class="flash-hint"></p>
+      <div class="flash-btns flash-btns-icons">
+        <button id="btnLessonSpeak" class="btn-pill btn-primary btn-icon-only" type="button" title="Nghe mẫu" aria-label="Nghe mẫu">
+          <img src="src/icon/icon-sound.svg" alt="" class="ui-icon ui-icon-white" />
+        </button>
+        <button id="btnLessonMaster" class="btn-pill btn-mint btn-icon-only" type="button" title="Bé đọc được" aria-label="Bé đọc được">
+          <img src="src/icon/nav-quiz.svg" alt="" class="ui-icon ui-icon-white" />
+        </button>
+        <button id="btnLessonEdit" class="btn-pill btn-soft btn-icon-only" type="button" title="Sửa mẫu câu" aria-label="Sửa mẫu câu">
+          <img src="src/icon/icon-edit.svg" alt="" class="ui-icon" />
+        </button>
+        <button id="btnLessonDelete" class="btn-pill btn-danger-soft btn-icon-only" type="button" title="Xóa mẫu câu" aria-label="Xóa mẫu câu">
+          <img src="src/icon/icon-trash.svg" alt="" class="ui-icon ui-icon-danger" />
+        </button>
+        <button id="btnLessonClose" class="btn-pill btn-soft btn-icon-only" type="button" title="Đóng" aria-label="Đóng">
+          <img src="src/icon/icon-close.svg" alt="" class="ui-icon" />
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal tạo / sửa mẫu câu theo cấu trúc loại từ -->
+  <div id="addLessonModal" class="flash-modal hidden" role="dialog" aria-modal="true" aria-labelledby="addLessonTitle">
+    <div class="flash-card add-word-card">
+      <div class="add-word-header">
+        <h3 id="addLessonTitle">Tạo mẫu câu mới</h3>
+        <button id="btnAddLessonCloseTop" class="modal-icon-close" type="button" aria-label="Đóng">
+          <img src="src/icon/icon-close.svg" alt="" class="ui-icon" />
+        </button>
+      </div>
+
+      <form id="addLessonForm" class="add-word-form">
+        <div class="lesson-modal-level" id="addLessonLevelText">Cụm 2 từ</div>
+
+        <div class="form-field" id="freeLessonTextField" style="display:none;">
+          <label for="newLessonFreeText">Nội dung câu</label>
+          <input id="newLessonFreeText" type="text" placeholder="Nhập nguyên câu..." maxlength="160" />
+        </div>
+
+        <div class="form-field" id="lessonPatternField">
+          <label for="lessonPatternSelect">Cấu trúc loại từ</label>
+          <select id="lessonPatternSelect"></select>
+        </div>
+
+        <div id="lessonSlotPickers" class="lesson-slot-pickers"></div>
+
+        <div class="form-field">
+          <label for="newLessonTip">Ghi chú ngắn (tùy chọn)</label>
+          <input id="newLessonTip" type="text" placeholder="Ví dụ: Khi bé muốn đi chơi" maxlength="80" />
+        </div>
+
+        <div class="form-field">
+          <label>Hình ảnh mẫu câu (tùy chọn)</label>
+          <div class="media-picker">
+            <div id="newLessonImgPreview" class="media-preview-box">
+              <span>Chưa có ảnh</span>
+            </div>
+            <label class="btn-pill btn-soft media-btn">
+              <span>Chọn / Chụp ảnh</span>
+              <input id="newLessonImgInput" type="file" accept="image/*" hidden />
+            </label>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label>Giọng nói nguyên câu (tùy chọn)</label>
+          <div class="audio-picker-row">
+            <label class="btn-pill btn-soft media-btn">
+              <span>Chọn file âm thanh</span>
+              <input id="newLessonAudioInput" type="file" accept="audio/*" hidden />
+            </label>
+            <button id="btnRecordLessonAudio" class="btn-pill btn-mint media-btn" type="button">
+              <span>Ghi âm nguyên câu</span>
+            </button>
+          </div>
+          <div id="lessonRecordStatus" class="record-status"></div>
+          <audio id="newLessonAudioPreview" controls class="audio-preview hidden"></audio>
+        </div>
+
+        <div class="lesson-preview-box">
+          <div class="lesson-preview-label">Câu xem trước</div>
+          <div id="newLessonPreview" class="lesson-preview-text"></div>
+        </div>
+
+        <div id="addLessonError" class="form-error hidden"></div>
+
+        <div class="add-word-actions">
+          <button id="btnPreviewLessonAudio" class="btn-pill btn-soft btn-icon-only" type="button" title="Nghe thử" aria-label="Nghe thử">
+            <img src="src/icon/icon-sound.svg" alt="" class="ui-icon" />
+          </button>
+          <button id="btnSaveNewLesson" class="btn-pill btn-primary btn-icon-only" type="submit" title="Lưu mẫu câu" aria-label="Lưu mẫu câu">
+            <img src="src/icon/icon-save.svg" alt="" class="ui-icon ui-icon-white" />
+          </button>
+          <button id="btnCancelAddLesson" class="btn-pill btn-soft btn-icon-only" type="button" title="Hủy" aria-label="Hủy">
+            <img src="src/icon/icon-close.svg" alt="" class="ui-icon" />
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/data/i18n/vi.js"></script>
+  <script src="js/data/words.js"></script>
+  <script src="js/data/sentences.js"></script>
+  <script src="js/audio-engine.js"></script>
+  <script src="js/zip-utils.js"></script>
+  <script src="js/custom-words.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

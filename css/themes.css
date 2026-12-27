@@ -1,0 +1,65 @@
+/* =========================================================
+ * MỘT THEME THỐNG NHẤT: TRẮNG – ĐEN – XÁM (MINIMALIST)
+ * Mục tiêu: Giảm nhiễu thị giác để làm nổi bật hình ảnh
+ * và mã màu ngữ pháp của từng loại từ (Fitzgerald Key).
+ * ========================================================= */
+
+:root {
+  --bg-page: #f5f6f8;
+  --bg-gradient: none;
+
+  --bg-surface: #ffffff;
+  --bg-soft: #f0f1f4;
+  --bg-strip: #f8f9fa;
+
+  /* Tông chủ đạo Trắng – Đen – Xám */
+  --primary-start: #18181b;
+  --primary-end: #27272a;
+  --primary-gradient: linear-gradient(135deg, #18181b 0%, #27272a 100%);
+  --primary: #18181b;
+  --primary-dark: #111827;
+  --primary-light: #e4e4e7;
+  --secondary: #3f3f46;
+  --secondary-light: #f4f4f5;
+  --accent-mint: #16a34a;
+  --accent-mint-bg: #dcfce7;
+
+  /* Icon đơn sắc trong src/icon/*.svg */
+  --icon-filter: brightness(0) saturate(100%);
+  --icon-filter-muted: brightness(0) saturate(100%) opacity(0.62);
+  --icon-filter-white: brightness(0) invert(1);
+
+  --text-main: #111827;
+  --text-muted: #6b7280;
+  --text-on-primary: #ffffff;
+
+  --border-soft: #e5e7eb;
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.04);
+  --shadow-active: 0 2px 8px rgba(0, 0, 0, 0.14);
+  --shadow-primary: 0 3px 10px rgba(0, 0, 0, 0.16);
+
+  /* Mã màu ngữ pháp Fitzgerald Key — nổi bật trên nền trắng xám */
+  --gk-subject-bg: #fef9c3;
+  --gk-subject-border: #eab308;
+  --gk-subject-text: #713f12;
+
+  --gk-verb-bg: #dcfce7;
+  --gk-verb-border: #22c55e;
+  --gk-verb-text: #14532d;
+
+  --gk-object-bg: #ffedd5;
+  --gk-object-border: #f97316;
+  --gk-object-text: #7c2d12;
+
+  --gk-adj-bg: #f3e8ff;
+  --gk-adj-border: #a855f7;
+  --gk-adj-text: #581c87;
+
+  --gk-place-bg: #e0f2fe;
+  --gk-place-border: #0ea5e9;
+  --gk-place-text: #0c4a6e;
+
+  --gk-social-bg: #fce7f3;
+  --gk-social-border: #ec4899;
+  --gk-social-text: #831843;
+}
