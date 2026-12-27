@@ -1,0 +1,19 @@
+{
+  "name": "Siêu Nói — Học Nói Theo Chủ Đề",
+  "short_name": "Siêu Nói",
+  "description": "Ứng dụng học nói và ghép câu theo chủ đề dành cho trẻ đặc biệt.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f5f6f8",
+  "theme_color": "#18181b",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "./src/icon/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
